@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50代の職務経歴を不労所得に変える｜換金ルート診断</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #050505;
+            color: #f1f5f9;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .premium-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(184, 134, 11, 0.08) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        .glass-panel {
+            background: rgba(15, 15, 18, 0.95);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #f8e4a5 0%, #d4af37 50%, #aa8a2e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8a2e 100%);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold:disabled {
+            background: #333;
+            color: #666;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 基本条件選択ボタンのスタイル */
+        .basic-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+        .basic-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .basic-btn.active {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #d4af37;
+            color: #f8e4a5;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .option-card:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: scale(1.01);
+        }
+
+        .progress-indicator {
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #d4af37;
+            box-shadow: 0 0 15px #d4af37;
+            transition: width 0.5s ease;
+        }
+
+        .line-green {
+            background-color: #06C755;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 py-10">
+    <div class="premium-overlay"></div>
+
+    <div class="max-w-xl w-full">
+        <!-- SCREEN 1: INTRO & BASIC INFO -->
+        <div id="screen-intro" class="glass-panel rounded-[2rem] p-6 md:p-10">
+            <div class="text-center mb-8">
+                <span class="text-[10px] font-bold tracking-[0.4em] text-yellow-500 uppercase">Executive Wealth Design</span>
+                <h1 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">
+                    <span class="gold-text">会社をATMに変える</span><br>
+                    換金ルート・精密診断
+                </h1>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    今のキャリアを捨てずに「第2の給与口座」を作る。<br>あなたの希望条件から逆算し、最適な戦略を割り出します。
+                </p>
+            </div>
+
+            <!-- 基本条件設定エリア -->
+            <div class="bg-black/40 p-6 rounded-2xl border border-white/10 mb-8 backdrop-blur-md">
+                <div class="flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-sliders text-yellow-500"></i>
+                    <h3 class="text-sm font-bold text-gray-200">診断の基準となる目標を設定してください</h3>
+                </div>
+                
+                <!-- 年収設定 -->
+                <div class="mb-6">
+                    <p class="text-xs font-bold text-gray-400 mb-3">① 目標とする年収アップ額</p>
+                    <div class="grid grid-cols-2 gap-3" id="income-group">
+                        <button class="basic-btn w-full py-3 rounded-lg text-sm font-bold flex flex-col items-center justify-center gap-1" onclick="selectBasic('income', 1, this)">
+                            〜120万円<span class="text-[10px] font-normal opacity-70">月10万のゆとり</span>
+                        </button>
+                        <button class="basic-btn w-full py-3 rounded-lg text-sm font-bold flex flex-col items-center justify-center gap-1" onclick="selectBasic('income', 2, this)">
+                            〜300万円<span class="text-[10px] font-normal opacity-70">本業並みの柱</span>
+                        </button>
+                        <button class="basic-btn w-full py-3 rounded-lg text-sm font-bold flex flex-col items-center justify-center gap-1" onclick="selectBasic('income', 3, this)">
+                            〜600万円<span class="text-[10px] font-normal opacity-70">独立を視野に</span>
+                        </button>
+                        <button class="basic-btn w-full py-3 rounded-lg text-sm font-bold flex flex-col items-center justify-center gap-1" onclick="selectBasic('income', 4, this)">
+                            1,000万円超<span class="text-[10px] font-normal opacity-70">事業化・スケール</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 時間設定 -->
+                <div>
+                    <p class="text-xs font-bold text-gray-400 mb-3">② 1週間に確保できる作業時間</p>
+                    <div class="grid grid-cols-2 gap-3" id="time-group">
+                        <button class="basic-btn w-full py-3 rounded-lg text-sm font-bold flex flex-col items-center justify-center gap-1" onclick="selectBasic('time', 1, this)">
+                            週3時間未満<span class="text-[10px] font-normal opacity-70">スキマ時間のみ</span>
+                        </button>
+                        <button class="basic-btn w-full py-3 rounded-lg text-sm font-bold flex flex-col items-center justify-center gap-1" onclick="selectBasic('time', 2, this)">
+                            週5〜10時間<span class="text-[10px] font-normal opacity-70">平日夜＋週末</span>
+                        </button>
+                        <button class="basic-btn w-full py-3 rounded-lg text-sm font-bold flex flex-col items-center justify-center gap-1" onclick="selectBasic('time', 3, this)">
+                            週15時間以上<span class="text-[10px] font-normal opacity-70">本気でコミット</span>
+                        </button>
+                        <button class="basic-btn w-full py-3 rounded-lg text-sm font-bold flex flex-col items-center justify-center gap-1" onclick="selectBasic('time', 4, this)">
+                            外注・自動化<span class="text-[10px] font-normal opacity-70">自分は動かない</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-start" onclick="startQuiz()" class="btn-gold w-full py-5 rounded-xl font-black text-lg" disabled>
+                この条件で詳細診断へ進む <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+
+        <!-- SCREEN 2: QUIZ -->
+        <div id="screen-quiz" class="glass-panel rounded-[2rem] p-8 md:p-10 hidden">
+            <div class="mb-8">
+                <div class="flex justify-between text-[10px] font-bold text-yellow-600 tracking-widest mb-2 uppercase">
+                    <span id="q-category">Skill Assessment</span>
+                    <span id="q-count">1/4</span>
+                </div>
+                <div class="progress-indicator">
+                    <div id="progress-bar" class="progress-fill" style="width: 25%"></div>
+                </div>
+            </div>
+
+            <h2 id="q-text" class="text-xl font-bold mb-8 leading-tight"></h2>
+
+            <div id="options-grid" class="space-y-4">
+                <!-- Options injected by JS -->
+            </div>
+        </div>
+
+        <!-- SCREEN 3: RESULT -->
+        <div id="screen-result" class="glass-panel rounded-[2rem] p-8 md:p-10 hidden">
+            <div class="text-center mb-6">
+                <!-- 入力した基本条件のバッジ -->
+                <div class="inline-block px-4 py-2 rounded-full bg-yellow-900/30 border border-yellow-700/50 mb-6">
+                    <span id="res-basic-badge" class="text-[11px] font-bold text-yellow-400"></span>
+                </div>
+                
+                <p id="res-subtitle" class="text-[10px] text-gray-500 font-bold tracking-[0.3em] uppercase mb-2">Optimal Business Model</p>
+                <h2 id="res-title" class="text-3xl font-black gold-text mb-4">---</h2>
+            </div>
+
+            <div class="space-y-6 mb-8">
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                    <h3 class="text-xs font-bold text-yellow-600 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> あなたの最適戦略
+                    </h3>
+                    <p id="res-desc" class="text-sm text-gray-300 leading-relaxed"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-black/40 p-4 rounded-xl border border-white/5">
+                        <p class="text-[10px] text-gray-500 mb-1">要求されるレバレッジ</p>
+                        <div id="res-leverage" class="flex text-yellow-500 text-[10px]"></div>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-xl border border-white/5">
+                        <p class="text-[10px] text-gray-500 mb-1">収益の自動化度</p>
+                        <div id="res-passive" class="flex text-yellow-500 text-[10px]"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">推奨される具体的アクション</p>
+                    <div id="res-actions" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8">
+                <div class="bg-yellow-950/20 p-5 rounded-2xl mb-6 border border-yellow-600/20 text-center">
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        <span class="text-yellow-500 font-bold">完全パーソナライズ結果を保存しました。</span><br>
+                        この診断結果を基にした「あなた専用の副業ロードマップ」をLINEで即時発行します。
+                    </p>
+                </div>
+
+                <a href="https://lin.ee/bTUAxpk" target="_blank" class="line-green flex flex-col items-center py-5 rounded-xl text-white shadow-xl hover:brightness-110 transition-all">
+                    <span class="text-[10px] font-black opacity-80 uppercase mb-1">Receive Full Report</span>
+                    <span class="font-black text-lg">LINEで専用の攻略資料を受け取る</span>
+                </a>
+
+                <button onclick="location.reload()" class="w-full mt-6 text-[10px] font-bold text-gray-600 hover:text-gray-400 tracking-[0.4em] uppercase">
+                    条件を変えて再診断 <i class="fa-solid fa-rotate-right ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- State Management ---
+        let basicInfo = { income: null, time: null };
+        let quizAnswers = [];
+        let currentQ = 0;
+
+        // --- Step 1: Basic Info Selection ---
+        function selectBasic(type, val, btnElement) {
+            basicInfo[type] = val;
+            
+            // UI Update (Remove active from siblings, add to clicked)
+            const group = document.getElementById(`${type}-group`);
+            const buttons = group.getElementsByTagName('button');
+            for(let b of buttons) { b.classList.remove('active'); }
+            btnElement.classList.add('active');
+
+            // Check if both selected to enable start button
+            if (basicInfo.income && basicInfo.time) {
+                const startBtn = document.getElementById('btn-start');
+                startBtn.disabled = false;
+                startBtn.classList.add('pulse');
+            }
+        }
+
+        // --- Step 2: Quiz Logic ---
+        const questions = [
+            {
+                cat: "Core Skill",
+                q: "あなたがこれまでの職務経歴で「最も磨いてきた」コアスキルは？",
+                options: [
+                    { t: "専門的な技術・実務知識（エンジニア、デザイン等）", v: "A" },
+                    { t: "組織を動かす管理・ディレクション力", v: "B" },
+                    { t: "数字を管理する分析・事務処理能力", v: "C" },
+                    { t: "人と信頼を築く営業・交渉力", v: "D" }
+                ]
+            },
+            {
+                cat: "IT Literacy",
+                q: "新しいITツールやAI（ChatGPTなど）への対応力は？",
+                options: [
+                    { t: "すでに日常的に使いこなし、効率化している", v: "A" },
+                    { t: "完璧ではないが、必要なら勉強して習得できる", v: "B" },
+                    { t: "苦手意識があり、できればあまり使いたくない", v: "C" },
+                    { t: "完全に誰かに丸投げしたい（指示だけ出したい）", v: "D" }
+                ]
+            },
+            {
+                cat: "Risk Tolerance",
+                q: "会社や周囲への顔出し（身バレリスク）の許容度は？",
+                options: [
+                    { t: "堂々と本名・顔出しで活動し、ブランディングしたい", v: "A" },
+                    { t: "絶対にバレないように、裏方に徹して稼ぎたい", v: "B" },
+                    { t: "最初は伏せておき、成果が出たら公開してもいい", v: "C" },
+                    { t: "ペンネームやアバターを使って別人で活動したい", v: "D" }
+                ]
+            },
+            {
+                cat: "Initial Budget",
+                q: "副業開始に向けた予算（ツール代や外注費などの自己投資）は？",
+                options: [
+                    { t: "50万円以上（お金で時間を買い、最短で結果を出す）", v: "A" },
+                    { t: "10万〜30万円（必要な環境はしっかり整える）", v: "B" },
+                    { t: "数万円程度（スモールスタートで様子を見る）", v: "C" },
+                    { t: "0円（一切の金銭的リスクは負わずに始める）", v: "D" }
+                ]
+            }
+        ];
+
+        function startQuiz() {
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            renderQ();
+        }
+
+        function renderQ() {
+            const data = questions[currentQ];
+            document.getElementById('q-category').innerText = data.cat;
+            document.getElementById('q-count').innerText = `${currentQ + 1}/${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+            document.getElementById('q-text').innerText = data.q;
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            data.options.forEach(opt => {
+                const b = document.createElement('button');
+                b.className = "option-card w-full p-5 rounded-xl text-left font-bold text-sm flex justify-between items-center group";
+                b.innerHTML = `<span class="pr-4 leading-relaxed">${opt.t}</span><i class="fa-solid fa-circle-chevron-right text-yellow-700 opacity-0 group-hover:opacity-100 transition-all text-xl"></i>`;
+                b.onclick = () => selectOption(opt.v);
+                grid.appendChild(b);
+            });
+        }
+
+        function selectOption(val) {
+            quizAnswers.push(val);
+            if (currentQ < questions.length - 1) {
+                currentQ++;
+                renderQ();
+            } else {
+                calculateResult();
+            }
+        }
+
+        // --- Step 3: Result Calculation & Rendering ---
+        function calculateResult() {
+            // Scoring System for 8 Patterns
+            let scores = { A:0, B:0, C:0, D:0, E:0, F:0, G:0, H:0 };
+            const inc = basicInfo.income;
+            const tim = basicInfo.time;
+            const [q1, q2, q3, q4] = quizAnswers;
+
+            // 1. 収入目標による重み付け
+            if (inc == 1) { scores.F += 3; scores.C += 2; scores.H += 1; }
+            if (inc == 2) { scores.C += 2; scores.F += 1; scores.B += 1; }
+            if (inc == 3) { scores.B += 3; scores.A += 2; scores.E += 2; }
+            if (inc == 4) { scores.D += 4; scores.A += 3; scores.B += 1; }
+
+            // 2. 時間制約による重み付け
+            if (tim == 1) { scores.A += 3; scores.C += 2; } // 時間がないなら仕組み化かライティング
+            if (tim == 2) { scores.F += 2; scores.B += 1; scores.H += 1; }
+            if (tim == 3) { scores.G += 2; scores.E += 2; scores.C += 1; }
+            if (tim == 4) { scores.D += 4; scores.A += 2; } // 外注希望なら投資家かアーキテクト
+
+            // 3. スキル (Q1)
+            if (q1 == 'A') { scores.E += 3; scores.H += 2; }
+            if (q1 == 'B') { scores.B += 2; scores.D += 2; }
+            if (q1 == 'C') { scores.C += 3; scores.A += 1; }
+            if (q1 == 'D') { scores.B += 2; scores.G += 3; }
+
+            // 4. ITリテラシー (Q2)
+            if (q2 == 'A') { scores.E += 4; scores.A += 3; }
+            if (q2 == 'B') { scores.C += 1; scores.G += 1; }
+            if (q2 == 'C') { scores.F += 2; scores.B += 1; }
+            if (q2 == 'D') { scores.D += 3; scores.B += 1; } // 丸投げ
+
+            // 5. 顔出しリスク (Q3)
+            if (q3 == 'A') { scores.G += 4; scores.B += 3; }
+            if (q3 == 'B') { scores.C += 4; scores.A += 2; } // 絶対バレない
+            if (q3 == 'C') { scores.F += 1; scores.E += 1; }
+            if (q3 == 'D') { scores.H += 3; scores.C += 2; }
+
+            // 6. 予算 (Q4)
+            if (q4 == 'A') { scores.D += 4; scores.A += 2; } // 金で解決
+            if (q4 == 'B') { scores.E += 2; scores.G += 1; }
+            if (q4 == 'C') { scores.H += 2; scores.F += 1; }
+            if (q4 == 'D') { scores.C += 3; scores.F += 2; }
+
+            // Find max score
+            let maxKey = 'F'; // Default fallback
+            let maxScore = -1;
+            for (let key in scores) {
+                if (scores[key] > maxScore) {
+                    maxScore = scores[key];
+                    maxKey = key;
+                }
+            }
+
+            // 8 Patterns Definition
+            const resultsData = {
+                A: { // Pattern A
+                    title: "System Architect", sub: "【Aパターン】自動化・仕組み化の専門家",
+                    desc: "あなたの希望条件とスキルなら、自分が動かずとも利益が生み出される「仕組み」を作るのが最適解です。AIツールと外注を組み合わせ、デジタル資産（WEBサイトやコンテンツ）を構築し、不労所得化を目指しましょう。",
+                    lev: 5, pass: 5,
+                    actions: ["自動収益型特化ブログの立ち上げ", "AIを活用したデジタルコンテンツ販売", "業務プロセスの完全外注化フロー構築"]
+                },
+                B: { // Pattern B
+                    title: "High-Class Advisor", sub: "【Bパターン】経験を売るハイエンド顧問",
+                    desc: "あなたが長年培ってきた「管理能力」や「営業力」は、他社から見れば喉から手が出るほど欲しいノウハウです。顔出しや人脈を活かし、法人向けの外部顧問や高単価コンサルタントとして、少ない稼働で大きな報酬を得るモデルが最適です。",
+                    lev: 4, pass: 2,
+                    actions: ["顧問・プロ人材マッチングサービスへの登録", "自らの経験を体系化したコンサル商品の作成", "業界特化型のオンラインセミナー開催"]
+                },
+                C: { // Pattern C
+                    title: "Strategic Ghost Writer", sub: "【Cパターン】匿名・着実なコンテンツ構築",
+                    desc: "身バレを防ぎつつ、着実に収益を積み上げたいあなたには「テキストベース」のビジネスが最適です。電子書籍出版や、特化型WEBライティングなど、一度書いたものが継続的に利益を生む「WEB上の不動産」を作りましょう。",
+                    lev: 3, pass: 4,
+                    actions: ["Kindle（Amazon）での匿名電子書籍出版", "専門知識を活かした特化型WEBライター", "顔出し不要のSNSメディア運用代行"]
+                },
+                D: { // Pattern D
+                    title: "Business Investor", sub: "【Dパターン】時間を使わない事業オーナー",
+                    desc: "高い目標年収と、自分で作業しないことを望むあなたは「労働者」ではなく「投資家・オーナー」として振る舞うべきです。資金を投じて既存の小さな事業やWEBサイトを買収し、マネジメントに徹するマイクロM&A戦略が最適です。",
+                    lev: 5, pass: 5,
+                    actions: ["収益化済み中古ドメイン・WEBサイトの買収", "外注組織化による物販ビジネスのオーナー", "マイクロM&Aプラットフォームの活用"]
+                },
+                E: { // Pattern E
+                    title: "AI-Driven Professional", sub: "【Eパターン】最先端AI導入コンサルタント",
+                    desc: "ITへの適応力が高いあなたは、現在最も市場価値が高い「AIの導入・活用支援」のポジションを狙えます。世の中の多くの中小企業がAIを使えず困っている中、あなたのサポートが高額な報酬に直結します。",
+                    lev: 4, pass: 3,
+                    actions: ["中小企業向けChatGPT等導入サポート", "最新AIツールを活用した業務効率化代行", "プロンプトエンジニアリング技術の提供"]
+                },
+                F: { // Pattern F
+                    title: "Hybrid Expert", sub: "【Fパターン】堅実なギグワーク・ハイブリッド",
+                    desc: "リスクを最小限に抑え、手堅く収入を増やしたいあなたには、現在の本業のスキルをそのまま切り売りする「スキルシェア」が最も確実です。週末や平日夜の数時間を使って、単発の仕事を複数こなすことで安定した第2の収入源を作ります。",
+                    lev: 2, pass: 1,
+                    actions: ["ココナラ等でのスキル出品（事務・分析等）", "クラウドソーシングでの単発案件受注", "週末限定のオンライン家庭教師・コーチ"]
+                },
+                G: { // Pattern G
+                    title: "Micro Influencer", sub: "【Gパターン】自分を商品化するインフルエンサー",
+                    desc: "コミュニケーション能力が高く、顔出しに抵抗がないあなたは、あなた自身の「人間力」や「経験談」をコンテンツにする発信型ビジネスが最適です。同世代のファンを獲得し、独自の商品やコミュニティを提供しましょう。",
+                    lev: 3, pass: 3,
+                    actions: ["50代の経験を発信するYouTube/TikTok開始", "ファン向けオンラインサロン・コミュニティ運営", "自身の経験をベースにした講座の販売"]
+                },
+                H: { // Pattern H
+                    title: "Niche Creator", sub: "【Hパターン】趣味・特技の特化型クリエイター",
+                    desc: "特定の専門技術や深い趣味を持つあなたは、ペンネームやアバターを使い、そのニッチな領域で熱狂的な顧客を掴む戦略が向いています。市場は小さくとも、深い専門性にお金を払う層は確実に存在します。",
+                    lev: 3, pass: 2,
+                    actions: ["ニッチな趣味や専門技術のオンライン教材化", "マニアックな分野でのアフィリエイトブログ", "オリジナル作品やデータの販売（note等）"]
+                }
+            };
+
+            const r = resultsData[maxKey];
+
+            // Render Result UI
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            // Basic Info Badge
+            const incTexts = ["〜120万円", "〜300万円", "〜600万円", "1,000万円以上"];
+            const timTexts = ["週3時間未満", "週5〜10時間", "週15時間以上", "外注・自動化"];
+            document.getElementById('res-basic-badge').innerText = `目標設定: 年収+${incTexts[inc-1]} / 稼働:${timTexts[tim-1]}`;
+
+            document.getElementById('res-subtitle').innerText = r.sub;
+            document.getElementById('res-title').innerText = r.title;
+            document.getElementById('res-desc').innerText = r.desc;
+
+            document.getElementById('res-leverage').innerHTML = '<i class="fa-solid fa-fire"></i>'.repeat(r.lev);
+            document.getElementById('res-passive').innerHTML = '<i class="fa-solid fa-robot"></i>'.repeat(r.pass);
+
+            const actionCont = document.getElementById('res-actions');
+            actionCont.innerHTML = r.actions.map(a => `
+                <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg border border-white/5 text-[11px] font-bold">
+                    <i class="fa-solid fa-check text-yellow-600"></i> ${a}
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
